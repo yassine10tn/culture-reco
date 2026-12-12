@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets (cle API, SECRET_KEY)
+.env
+
+# Donnees lourdes ou generees
+backend/data/*.csv
+backend/chroma_db/
+*.sqlite
+
+# Node / Angular
+node_modules/
+frontend/.angular/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
