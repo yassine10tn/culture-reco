@@ -18,7 +18,7 @@ const splitList = (value: string): string[] =>
   imports: [ReactiveFormsModule, RouterLink, Spinner],
   template: `
     <div class="animate-fade-up mx-auto max-w-3xl pt-8">
-      <a routerLink="/admin" class="nav-link inline-block">&larr; Retour &agrave; la gestion</a>
+      <a routerLink="/admin/films" class="nav-link inline-block">&larr; Retour &agrave; la gestion</a>
 
       <div class="glass mt-4 p-6 sm:p-8">
         <h1 class="text-2xl font-bold">{{ editing() ? 'Modifier le film' : 'Nouveau film' }}</h1>
@@ -103,7 +103,7 @@ const splitList = (value: string): string[] =>
             </div>
 
             <div class="flex justify-end gap-3 sm:col-span-2">
-              <a routerLink="/admin" class="btn-ghost">Annuler</a>
+              <a routerLink="/admin/films" class="btn-ghost">Annuler</a>
               <button type="submit" [disabled]="saving()" class="btn-primary">
                 @if (saving()) { <app-spinner /> Enregistrement... } @else { Enregistrer }
               </button>
@@ -211,7 +211,7 @@ export class FilmForm implements OnInit {
     request.subscribe({
       next: (film) => {
         this.toast.success(rawId !== undefined ? `"${film.title}" modifi\u00e9` : `"${film.title}" ajout\u00e9 au catalogue`);
-        void this.router.navigate(['/admin']);
+        void this.router.navigate(['/admin/films']);
       },
       error: (err: HttpErrorResponse) => {
         this.error.set(errorMessage(err));

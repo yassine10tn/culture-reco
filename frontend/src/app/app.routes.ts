@@ -39,10 +39,15 @@ export const routes: Routes = [
   {
     path: 'admin',
     canActivate: [authGuard, roleGuard('admin')],
+    loadComponent: () => import('./pages/admin/admin-layout').then((m) => m.AdminLayout),
     children: [
       {
         path: '',
         pathMatch: 'full',
+        loadComponent: () => import('./pages/admin/admin-dashboard').then((m) => m.AdminDashboard),
+      },
+      {
+        path: 'films',
         loadComponent: () => import('./pages/admin/admin-films').then((m) => m.AdminFilms),
       },
       {

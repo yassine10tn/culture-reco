@@ -4,9 +4,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db.database import Base, SessionLocal, engine
-from app.models import db_models
+from app.db.migrate import migrate
+from app.models import db_models  # noqa: F401  (enregistre les tables)
 from app.models.db_models import User
-from app.routers import auth, feedback, films, reco
+from app.routers import admin, auth, feedback, films, reco
 from app.services.catalog import Catalog
 from app.services.retriever import Retriever
 from app.services.security import hash_password
@@ -25,15 +26,17 @@ def seed_users() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Demarrage : tables SQL, comptes demo, chargement unique du modele + ChromaDB
+    # Demarrage : tables SQL, migration des colonnes, comptes demo,
+    # chargement unique du modele + ChromaDB
     Base.metadata.create_all(bind=engine)
+    migrate(engine)
     seed_users()
     app.state.retriever = Retriever()
     app.state.catalog = Catalog(app.state.retriever)
     yield
 
 
-app = FastAPI(title="Culture Reco API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="Culture Reco API", version="0.3.0", lifespan=lifespan)
 
 # CORS : Angular (localhost:4200) peut appeler FastAPI (localhost:8000)
 app.add_middleware(
@@ -48,6 +51,7 @@ app.include_router(auth.router)
 app.include_router(films.router)
 app.include_router(feedback.router)
 app.include_router(reco.router)
+app.include_router(admin.router)
 
 
 @app.get("/health")
