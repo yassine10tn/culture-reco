@@ -3,7 +3,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
-from app.models.db_models import User
+from app.models.db_models import User, utcnow
 from app.models.schemas import RegisterIn, TokenOut, UserOut
 from app.routers.deps import get_current_user
 from app.services.security import create_access_token, hash_password, verify_password
@@ -29,6 +29,11 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
     user = db.query(User).filter(User.username == form.username).first()
     if user is None or not verify_password(form.password, user.hashed_password):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Identifiants incorrects")
+    if not user.is_active:
+        raise HTTPException(status.HTTP_403_FORBIDDEN,
+                            "Compte d\u00e9sactiv\u00e9. Contacte un administrateur.")
+    user.last_login_at = utcnow()
+    db.commit()
     token = create_access_token(user.username, user.role)
     return TokenOut(access_token=token, role=user.role, username=user.username)
 

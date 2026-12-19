@@ -7,7 +7,7 @@ from app.db.database import Base, SessionLocal, engine
 from app.db.migrate import migrate
 from app.models import db_models  # noqa: F401  (enregistre les tables)
 from app.models.db_models import User
-from app.routers import admin, auth, feedback, films, reco
+from app.routers import admin, admin_users, auth, feedback, films, reco
 from app.services.catalog import Catalog
 from app.services.retriever import Retriever
 from app.services.security import hash_password
@@ -52,6 +52,7 @@ app.include_router(films.router)
 app.include_router(feedback.router)
 app.include_router(reco.router)
 app.include_router(admin.router)
+app.include_router(admin_users.router)
 
 
 @app.get("/health")

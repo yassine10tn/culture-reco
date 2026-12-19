@@ -47,6 +47,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/admin/admin-dashboard').then((m) => m.AdminDashboard),
       },
       {
+        path: 'users',
+        loadComponent: () => import('./pages/admin/admin-users').then((m) => m.AdminUsers),
+      },
+      {
         path: 'films',
         loadComponent: () => import('./pages/admin/admin-films').then((m) => m.AdminFilms),
       },
@@ -57,6 +61,10 @@ export const routes: Routes = [
       {
         path: 'films/:id/edit',
         loadComponent: () => import('./pages/admin/film-form').then((m) => m.FilmForm),
+      },
+      {
+        path: 'audit',
+        loadComponent: () => import('./pages/admin/admin-audit').then((m) => m.AdminAudit),
       },
     ],
   },

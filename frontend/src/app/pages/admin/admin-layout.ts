@@ -35,6 +35,8 @@ interface Tab {
 export class AdminLayout {
   protected readonly tabs: Tab[] = [
     { path: '/admin', label: 'Tableau de bord', exact: true },
+    { path: '/admin/users', label: 'Utilisateurs', exact: false },
     { path: '/admin/films', label: 'Films', exact: false },
+    { path: '/admin/audit', label: 'Journal', exact: false },
   ];
 }

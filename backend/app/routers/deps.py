@@ -30,6 +30,10 @@ def get_current_user(token: str = Depends(oauth2_scheme),
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Utilisateur introuvable",
                             headers={"WWW-Authenticate": "Bearer"})
+    if not user.is_active:
+        # 401 : le frontend deconnecte alors l'utilisateur automatiquement
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Compte d\u00e9sactiv\u00e9",
+                            headers={"WWW-Authenticate": "Bearer"})
     return user
 
 
